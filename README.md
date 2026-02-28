@@ -1,0 +1,2 @@
+# rssable
+Everything is RSSable

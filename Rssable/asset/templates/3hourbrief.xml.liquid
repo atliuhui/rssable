@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xml:lang="zh-CN" xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+	<title>{{data.shareInfo.shareTitle}}</title>
+	<subtitle>{{data.shareInfo.desc}}</subtitle>
+	<id>{{data.shareInfo.counterId}}</id>
+	{% capture date %}{{data.baseInfo.dateStr|sub:0,11}}{{data.baseInfo.timeRange|split:"-"|last}}{% endcapture %}
+	<updated>{{date|parse_date:"yyyy年MM月dd日HH:mm"|date:"%Y-%m-%dT%H:%M:%S"}}</updated>
+	<link rel="alternate" href="https://ishare.ifeng.com/loc/3hoursNews" />
+	{% for item in data.todayList.items %}
+	{% for block in item.blockList %}
+	{% for entry in block.dataList %}
+	{% capture time %}{{item.blockId|split:"_"|last|sub:0,8}}{{item.blockId|split:"_"|last|sub:12}}{% endcapture %}
+	{% capture id %}{{time}}{{block.category}}{{entry.title|sub:0,1}}{% endcapture %}
+	{% capture title %}{{entry.title|sub:2|remove:"<em>"|remove:"</em>"|strip}}{% endcapture %}
+	<entry>
+		<id>{{id}}</id>
+		<link rel="alternate" href="{{id}}" />
+		<title>{{title}}</title>
+		<updated>{{time|parse_date:"yyyyMMddHHmm"|date:"%Y-%m-%dT%H:%M:%S"}}</updated>
+		<category label="{{block.category}}"/>
+	</entry>
+	{% endfor %}
+	{% endfor %}
+	{% endfor %}
+</feed>

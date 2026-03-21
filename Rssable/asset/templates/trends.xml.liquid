@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xml:lang="zh-CN" xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+	<id>https://api.ossinsight.io/v1/trends/repos/?period=past_24_hours&language=All</id>
+	<link rel="alternate" href="https://api.ossinsight.io/v1/trends/repos/?period=past_24_hours&language=All" />
+	<title>ossinsight</title>
+	<subtitle>trends</subtitle>
+	<updated>{{'now'|date:"%Y-%m-%dT%H:%M:%S"}}</updated>
+	{% assign json = 'https://api.ossinsight.io/v1/trends/repos/?period=past_24_hours&language=All'|load_json %}
+	{% for item in json.data.rows %}
+	<entry>
+		<id>https://github.com/{{item.repo_name}}</id>
+		<link rel="alternate" href="https://github.com/{{item.repo_name}}" />
+		<title>{{item.primary_language}} | {{item.description}} [{{item.repo_name}}]({{item.stars}})</title>
+		<updated>{{'now'|date:"%Y-%m-%d"}}</updated>
+		<summary>{{item.description}}</summary>
+		<category label="{{item.primary_language}}" />
+		<category label="stars:{{item.stars}}" />
+	</entry>
+	{% endfor %}
+</feed>

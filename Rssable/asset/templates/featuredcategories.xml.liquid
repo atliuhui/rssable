@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xml:lang="zh-CN" xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+	<id>https://store.steampowered.com/api/featuredcategories?cc=zh</id>
+	<link rel="alternate" href="https://store.steampowered.com/api/featuredcategories?cc=zh" />
+	<title>steampowered</title>
+	<subtitle>featuredcategories</subtitle>
+	<updated>{{'now'|date:"%Y-%m-%dT%H:%M:%S"}}</updated>
+	{% for item in spotlight.items %}
+	<entry>
+		<id>{{item.url}}</id>
+		<link rel="alternate" href="{{item.url}}" />
+		<title>{{item.name}}</title>
+		<updated>{{'now'|date:"%Y-%m-%d"}}</updated>
+		<summary>{{item.name}}</summary>
+		<category label="{{spotlight.name}}" />
+		<media:thumbnail url="{{item.header_image}}" medium="image" />
+	</entry>
+	{% endfor %}
+	{% for item in daily_deal.items %}
+	<entry>
+		<id>{{item.id}}</id>
+		<link rel="alternate" href="{{item.id}}" />
+		<title>{{item.name}}</title>
+		<updated>{{'now'|date:"%Y-%m-%d"}}</updated>
+		<summary>{{item.name}}</summary>
+		<category label="{{daily_deal.name}}" />
+		<media:thumbnail url="{{item.header_image}}" medium="image" />
+	</entry>
+	{% endfor %}
+</feed>

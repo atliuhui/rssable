@@ -1,0 +1,14 @@
+@Rssable_HostAddress = http://localhost:5017
+
+GET {{Rssable_HostAddress}}/api/templates/top250
+Accept: application/json
+
+###
+
+GET {{Rssable_HostAddress}}/proxy?address=ZUv070kmEaE0YDRJZfMFMpdxAXtOFMpJpM0FqB4mypSN3A20XfwZFbEfYPswpnNZAHbmTeR1kfTh7bsExnZ8Ocuh8p1U8hUDIN&referrer=5zvbbjSoxv0msUVitYRWa6PkSEYhpDShLs6FVfwhWa
+Accept: application/json
+
+###
+
+GET {{Rssable_HostAddress}}/proxy?address=ZUv070kmEaE0YDRKQ111ocrt40SWme7iH6FLgA6MzAjGJGXKkmSDKe45Sq7M5MB1TvHQd4PrUXiQmPYBWJqC1cwjbDYK2QOz3P&referrer=5zvbbjSoxv0msUVitYRWa6PkSEYhpDShLs6FVfwhWa
+Accept: application/json

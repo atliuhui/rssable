@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xml:lang="zh-CN" xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  {% for index in (0..9) %}
+  {% capture url %}https://movie.douban.com/top250?start={{index|times:25}}&filter={% endcapture %}
+  {{url|load_html}}
+  {% assign items = "ol.grid_view li"|html_index_el %}
+  {% for item in items %}
+  {% capture selector %}ol.grid_view li:nth-of-type({{item}}){% endcapture %}
+  {{selector|html_select_el}}
+  {% assign categories = "div.info div.bd p"|html_select_el_text|strip|split:"\n"|last|strip|split:"/" %}
+  <entry>
+    <id>{{'div.pic em'|html_select_el_text|strip}}</id>
+    <link rel="alternate" href="{{'div.info div.hd a'|html_select_el_attr:'href'}}" />
+    <title>{{'div.info div.hd a'|html_select_el_text|strip}}</title>
+    <updated>{{"now"|date:"%Y-%m-%d"}}</updated>
+    <summary>{{'div.info div.bd p'|html_select_el_text|strip|split:'\n'|first|strip}}</summary>
+    {% for category in categories %}
+    <category label="{{category|strip}}" />
+    {% endfor %}
+    <media:thumbnail url="http://localhost:6201/proxy?address={{'div.pic a img'|html_select_el_attr:'src'|to_base62}}&referrer={{'https://movie.douban.com/top250'|to_base62}}" medium="image" />
+  </entry>
+  {% endfor %}
+  {% endfor %}
+</feed>

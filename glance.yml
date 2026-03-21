@@ -1,0 +1,121 @@
+server:
+  port: 6200
+  assets-path: ../rssable/asset
+
+pages:
+  - name: Home
+    # Optionally, if you only have a single page you can hide the desktop navigation for a cleaner look
+    # hide-desktop-navigation: true
+
+    columns:
+      - size: full
+        widgets:
+          - type: rss
+            cache: 1h
+            limit: 1000
+            collapse-after: 10
+            # preserve-order: true
+            style: vertical-list
+            feeds:
+              - url: http://localhost:6201/api/ifeng/news3hourslist
+                title: ifeng
+
+      - size: small
+        widgets:
+          - type: weather
+            units: metric # alternatively "imperial"
+            hour-format: 24h # alternatively "24h"
+            location: Beijing, China
+            # Optionally hide the location from being displayed in the widget
+            # hide-location: true
+          - type: calendar
+            first-day-of-week: monday
+          - type: clock
+            hour-format: 24h
+            timezones:
+              - timezone: Asia/Shanghai
+                label: Beijing
+              - timezone: Etc/GMT+8
+                label: Seattle
+
+      - size: small
+        widgets:
+          - type: to-do
+            title: Todos
+            id: todos
+          - type: monitor
+            cache: 10m
+            title: Healthz
+            # style: compact
+            sites:
+              - title: Github
+                url: https://github.com
+                icon: auto-invert /assets/icons/github-dark.svg
+          - type: releases
+            collapse-after: 20
+            show-source-icon: true
+            repositories:
+              - github:obsidianmd/obsidian-releases
+              - github:glanceapp/glance
+              - github:AppFlowy-IO/AppFlowy
+              - github:bt-sync/sync-docker
+              - github:godotengine/godot
+              - github:dotnet/yarp
+              - github:ory/hydra
+              - github:grafana/k6
+              - github:microsoft/go-mssqldb
+              - github:apache/lucenenet
+
+  - name: Focus
+    columns:
+      - size: full
+        widgets:
+          - type: rss
+            cache: 1d
+            limit: 10
+            collapse-after: -1
+            # preserve-order: true
+            style: horizontal-cards-2
+            feeds:
+              - url: http://localhost:6201/api/steam/featuredcategories
+                title: steam
+          - type: rss
+            cache: 1d
+            limit: 100
+            collapse-after: -1
+            # preserve-order: true
+            style: vertical-list
+            feeds:
+              - url: http://localhost:6201/api/templates/trends
+                title: github
+
+  - name: Repos
+    columns:
+      - size: full
+        widgets:
+          - type: rss
+            cache: 1d
+            limit: 250
+            collapse-after: -1
+            # preserve-order: true
+            style: detailed-list
+            feeds:
+              - url: http://localhost:6201/api/templates/top250
+                title: douban
+
+      - size: full
+        widgets:
+
+  - name: Debugging
+    columns:
+      - size: full
+        widgets:
+          - type: rss
+            cache: 1s
+            limit: 250
+            collapse-after: 5
+            # preserve-order: true
+            style: vertical-list
+            feeds:
+              - url: http://localhost:6201/caching/feeds/sample.xml
+                title: debug
